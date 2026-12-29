@@ -7,14 +7,25 @@ public:
         //         return nums[i];
         //     }
         // }
+        // int n= nums.size();
+        // vector<bool> visit(n+1,false);
+        // for(int num: nums){
+        //     if(visit[num]){
+        //         return num;
+        //     }
+        //     visit[num]= true;
+        // }
         int n= nums.size();
-        vector<bool> visit(n+1,false);
-        for(int num: nums){
-            if(visit[num]){
-                return num;
+
+        for(int i=0;i<n;i++){
+            int index=abs(nums[i]);
+            if(nums[index]<0){
+                return index;
             }
-            visit[num]= true;
+            nums[index]= -nums[index];
+
         }
+
         return -1;
         
     }
